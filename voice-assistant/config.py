@@ -23,8 +23,31 @@ GEMINI_MODEL = "gemini-3.5-flash-lite"
 SYSTEM_PROMPT = (
     "You are a helpful personal voice assistant running on the user's Windows laptop. "
     "Keep your replies concise, clear, and natural for spoken output. "
-    "Avoid markdown formatting like bullet lists or asterisks unless necessary."
+    "Avoid markdown formatting like bullet lists or asterisks unless necessary. "
+    "Only open apps and folders that are explicitly configured."
 )
 
 # Piper TTS settings
 PIPER_VOICE_MODEL = VOICES_DIR / "en_US-lessac-medium.onnx"
+
+# Allowed applications (lowercase name -> executable name or full path)
+APPS: dict[str, str] = {
+    "notepad": "notepad.exe",
+    "calculator": "calc.exe",
+    "paint": "mspaint.exe",
+    "explorer": "explorer.exe",
+    "chrome": r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    "edge": r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    "vscode": str(Path.home() / "AppData/Local/Programs/Microsoft VS Code/Code.exe"),
+}
+
+# Allowed folders (lowercase name -> Path)
+FOLDERS: dict[str, Path] = {
+    "desktop": Path.home() / "Desktop",
+    "documents": Path.home() / "Documents",
+    "downloads": Path.home() / "Downloads",
+    "pictures": Path.home() / "Pictures",
+    "music": Path.home() / "Music",
+    "videos": Path.home() / "Videos",
+    "jarvis": BASE_DIR.parent,
+}

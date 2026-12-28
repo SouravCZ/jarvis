@@ -6,12 +6,13 @@ import config
 from assistant.brain import Brain, BrainError
 from assistant.listen import Listener, MicrophoneError
 from assistant.speak import Speaker, SpeakerError
+from tools import ALL_TOOLS
 
 
 def main() -> None:
     try:
         listener = Listener()
-        brain = Brain()
+        brain = Brain(tools=ALL_TOOLS)
         speaker = Speaker()
     except (MicrophoneError, BrainError, SpeakerError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
