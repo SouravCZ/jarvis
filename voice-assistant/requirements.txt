@@ -5,3 +5,6 @@ keyboard
 python-dotenv
 google-genai
 piper-tts
+customtkinter
+pystray
+pillow

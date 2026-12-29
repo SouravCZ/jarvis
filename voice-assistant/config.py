@@ -6,6 +6,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 VOICES_DIR = BASE_DIR / "voices"
 NOTES_FILE = DATA_DIR / "notes.txt"
+LOG_FILE = DATA_DIR / "log.txt"
 
 # Push-to-talk hotkey (hold to record, release to transcribe)
 HOTKEY = "ctrl+space"
@@ -21,7 +22,9 @@ WHISPER_DEVICE = "auto"  # "auto" tries CUDA first, then falls back to CPU
 # Gemini API settings (free-tier Flash-Lite model)
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 SYSTEM_PROMPT = (
-    "You are a helpful personal voice assistant running on the user's Windows laptop. "
+    "You are a helpful personal voice assistant running on the user's Windows laptop "
+    "with a desktop window, a Talk button (click to start, click again to stop), and a "
+    "Ctrl+Space push-to-talk hotkey. "
     "Keep your replies concise, clear, and natural for spoken output. "
     "Avoid markdown formatting like bullet lists or asterisks unless necessary. "
     "Only open apps and folders that are explicitly configured."
